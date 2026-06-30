@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="SkyPulse — A beautiful weather app with 7-day forecast, city search, and real-time weather data." />
+  <meta property="og:title" content="SkyPulse Weather App" />
+  <meta property="og:description" content="Search any city and get live weather + 7-day forecast instantly." />
+  <title>SkyPulse — Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">🌤️</span>
+        <span class="logo-text">SkyPulse</span>
+      </div>
+      <p class="tagline">Real-time weather at your fingertips</p>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section" aria-label="City search">
+      <div class="search-wrapper">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="city-input" class="search-input" placeholder="Search for a city..." autocomplete="off"
+            aria-label="Enter city name" />
+          <button id="search-btn" class="search-btn" aria-label="Search weather">
+            <span>Search</span>
+          </button>
+        </div>
+        <div class="search-suggestions" id="suggestions" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Error Message -->
+    <div class="error-banner" id="error-banner" role="alert" aria-live="assertive">
+      <span class="error-icon">⚠️</span>
+      <span id="error-msg">City not found. Please try again.</span>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loader" id="loader" aria-label="Loading weather data">
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <!-- Main Weather Content -->
+    <main class="weather-content" id="weather-content">
+
+      <!-- Current Weather Card -->
+      <section class="current-weather-card glass-card" id="current-card" aria-label="Current weather">
+        <div class="current-top">
+          <div class="location-info">
+            <h1 class="city-name" id="city-name">—</h1>
+            <p class="country-date" id="country-date">—</p>
+          </div>
+          <div class="weather-icon-wrap">
+            <img id="weather-icon" class="weather-icon" src="" alt="Weather condition icon" />
+          </div>
+        </div>
+
+        <div class="current-middle">
+          <div class="temp-display">
+            <span class="temp-value" id="temp-value">—</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <p class="weather-desc" id="weather-desc">—</p>
+        </div>
+
+        <div class="current-stats">
+          <div class="stat-item" id="stat-feels">
+            <span class="stat-icon">🌡️</span>
+            <div>
+              <p class="stat-label">Feels Like</p>
+              <p class="stat-value" id="feels-like">—</p>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-icon">💧</span>
+            <div>
+              <p class="stat-label">Humidity</p>
+              <p class="stat-value" id="humidity">—</p>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-icon">💨</span>
+            <div>
+              <p class="stat-label">Wind</p>
+              <p class="stat-value" id="wind-speed">—</p>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-icon">👁️</span>
+            <div>
+              <p class="stat-label">Visibility</p>
+              <p class="stat-value" id="visibility">—</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extra Info Row -->
+      <section class="extra-info-row" aria-label="Additional weather details">
+        <div class="extra-card glass-card" id="extra-sunrise">
+          <span class="extra-icon">🌅</span>
+          <div>
+            <p class="extra-label">Sunrise</p>
+            <p class="extra-val" id="sunrise">—</p>
+          </div>
+        </div>
+        <div class="extra-card glass-card" id="extra-sunset">
+          <span class="extra-icon">🌇</span>
+          <div>
+            <p class="extra-label">Sunset</p>
+            <p class="extra-val" id="sunset">—</p>
+          </div>
+        </div>
+        <div class="extra-card glass-card" id="extra-pressure">
+          <span class="extra-icon">🔵</span>
+          <div>
+            <p class="extra-label">Pressure</p>
+            <p class="extra-val" id="pressure">—</p>
+          </div>
+        </div>
+        <div class="extra-card glass-card" id="extra-uv">
+          <span class="extra-icon">☀️</span>
+          <div>
+            <p class="extra-label">UV Index</p>
+            <p class="extra-val" id="uv-index">—</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7-Day Forecast -->
+      <section class="forecast-section glass-card" aria-label="7-day forecast">
+        <h2 class="forecast-title">📅 7-Day Forecast</h2>
+        <div class="forecast-grid" id="forecast-grid">
+          <!-- Forecast cards injected by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Welcome / Empty State -->
+    <div class="empty-state" id="empty-state">
+      <div class="empty-globe">🌍</div>
+      <h2>Discover the Weather</h2>
+      <p>Search any city in the world to see live conditions and a 7-day forecast.</p>
+      <div class="sample-cities">
+        <span>Try:</span>
+        <button class="chip" data-city="London">London</button>
+        <button class="chip" data-city="New York">New York</button>
+        <button class="chip" data-city="Tokyo">Tokyo</button>
+        <button class="chip" data-city="Mumbai">Mumbai</button>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <p>Powered by <a href="https://openweathermap.org" target="_blank" rel="noopener">OpenWeatherMap</a>.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
